@@ -33,7 +33,7 @@ slug: video-editing-certificates
 1. 한 가지 편집 프로그램을 골라 **기본 컷 편집, 자막, 오디오, 색보정**을 익힙니다.
 2. 작은 프로젝트를 정해 **완성까지 반복**합니다.
 3. 자격 실기가 있다면 **기출 과제를 반복**합니다([실기 준비](/blog/practical-exam-preparation.html)).
-4. 직업훈련 지원을 활용할 수 있습니다([내일배움카드](https://bojopass.kr/blog/naeil-baeum-card.html)).
+4. 직업훈련 지원을 활용할 수 있습니다(내일배움카드).
 
 ## 진로
 

@@ -29,7 +29,7 @@ slug: military-discharge-certificates
 
 - **국가보훈부와 지방보훈관서의 제대군인 지원센터**에서 진로 상담, 취업 알선, 교육 훈련을 안내합니다.
 - 일부 공공기관과 공무원 채용에서 **제대군인 가산점**이 적용되는 경우가 있으나 조건이 자주 바뀌므로 공고를 확인하세요([가산점 확인](/blog/civil-service-bonus-points.html)).
-- 직업훈련 지원도 이용할 수 있습니다([내일배움카드](https://bojopass.kr/blog/naeil-baeum-card.html)).
+- 직업훈련 지원도 이용할 수 있습니다(내일배움카드).
 
 ## 시간 계획 예시
 

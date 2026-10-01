@@ -31,9 +31,9 @@ slug: return-to-work-certificates
 
 ## 지원 제도
 
-- **새일센터, 직업 훈련, 일 경험** 프로그램([경력단절 여성 지원](https://bojopass.kr/blog/career-break-women-support.html))
-- **내일배움카드**로 훈련비를 지원받습니다([내일배움카드](https://bojopass.kr/blog/naeil-baeum-card.html)).
-- 돌봄 부담은 [아이돌봄서비스](https://bojopass.kr/blog/child-care-service.html)로 줄일 수 있습니다.
+- **새일센터, 직업 훈련, 일 경험** 프로그램(경력단절 여성 지원)
+- **내일배움카드**로 훈련비를 지원받습니다(내일배움카드).
+- 돌봄 부담은 아이돌봄서비스로 줄일 수 있습니다.
 
 ## 이력서에서 공백 설명하기
 

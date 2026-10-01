@@ -33,7 +33,7 @@ slug: korean-language-tests
 
 ## 다문화 가족과 정착 지원
 
-- 결혼 이민자와 가족은 지역 가족센터의 한국어 교육을 받을 수 있습니다([다문화가족 지원](https://bojopass.kr/blog/multicultural-family-support.html)).
+- 결혼 이민자와 가족은 지역 가족센터의 한국어 교육을 받을 수 있습니다(다문화가족 지원).
 
 ## 한국어를 가르치려는 사람: 한국어교원
 

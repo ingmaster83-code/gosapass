@@ -38,7 +38,7 @@ slug: career-change-certificates
 ## 5. 병행 학습 전략
 
 - 퇴사 후 전환보다 **재직 중 준비**가 위험이 적습니다([직장인 시간 관리](/blog/worker-study-time-management.html)).
-- 직업훈련 지원을 활용하세요([내일배움카드](https://bojopass.kr/blog/naeil-baeum-card.html)).
+- 직업훈련 지원을 활용하세요(내일배움카드).
 - 6개월 단위로 목표를 나누어 점검합니다.
 
 ## 6. 흔한 실수

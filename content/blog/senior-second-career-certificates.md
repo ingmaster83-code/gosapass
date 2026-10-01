@@ -33,9 +33,9 @@ slug: senior-second-career-certificates
 
 ## 지원 제도
 
-- **중장년내일센터**와 지자체 일자리 지원([중장년 일자리](https://bojopass.kr/blog/middle-aged-employment-support.html))
-- **내일배움카드**로 훈련비 지원([내일배움카드](https://bojopass.kr/blog/naeil-baeum-card.html))
-- **시니어 일자리 사업**([어르신 일자리·돌봄](https://bojopass.kr/blog/senior-jobs-and-care.html))
+- **중장년내일센터**와 지자체 일자리 지원(중장년 일자리)
+- **내일배움카드**로 훈련비 지원(내일배움카드)
+- **시니어 일자리 사업**(어르신 일자리·돌봄)
 
 ## 자격 취득 후 일자리 찾기
 

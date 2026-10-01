@@ -41,7 +41,7 @@ slug: labor-related-certificates
 
 - 고용센터, 취업지원 기관, 지자체 일자리센터, 대학 진로센터
 - 기업 인사팀, 노무법인, 조사·리서치 회사
-- 취업 지원 제도와 연결됩니다([국민취업지원제도](https://bojopass.kr/blog/employment-success-package.html)).
+- 취업 지원 제도와 연결됩니다(국민취업지원제도).
 
 ## 마무리
 
