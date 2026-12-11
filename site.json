@@ -4,10 +4,10 @@
   "domain": "https://gosapass.kr",
   "author": "gosapass 편집팀",
   "lang_desc": "국가자격증 가이드",
-  "home_title": "국가자격증 가이드 — 시험 준비와 접수 방법 정리 | gosapass",
-  "home_desc": "국가기술자격 등급 차이, 시험 접수 순서, 필기 합격 전략, 자격증 고르는 법까지. 처음 준비하는 분을 위한 gosapass 가이드입니다.",
-  "home_h1": "자격증 가이드",
-  "home_lead": "국가자격증의 등급과 시험 절차, 합격 전략, 목적에 맞는 자격증 고르는 법까지 — 처음 준비하는 분을 위해 정리했습니다.",
+  "home_title": "gosapass — 자격증 합격률 데이터와 시험 준비 가이드",
+  "home_desc": "국가기술자격 500여 종목의 합격률 검색, 등급별 합격률 순위, 필기 점수·공부 계획 계산기와 시험 준비 가이드 100편.",
+  "home_h1": "자격증, 합격률부터 확인하고 시작하세요",
+  "home_lead": "한국산업인력공단 시행 결과를 직접 집계한 종목별 합격률과 응시자 변화, 합격 점수·공부 계획 계산기, 분야별 가이드를 모았습니다.",
   "cta_title": "자격증 시험 일정 확인하기",
   "cta_text": "전국 국가자격증 시험 일정은 우아하우스 자격증일정에서 확인할 수 있습니다.",
   "cta_links": [
@@ -25,7 +25,9 @@
   "naver_verification": "aca0af15538aba06c745ad7f7fd0d797ffb150fe",
   "adsense": "ca-pub-6464921081676309",
   "ga_id": "G-RR8QX7GTV0",
-  "promo_text": "국가자격증 시험 일정을 한눈에 확인하는 도구가 필요하다면",
-  "promo_link_text": "우아하우스 자격증일정 바로가기 →",
-  "promo_url": "https://wooagosapass.wooahouse.com"
+  "tools_title": "합격 도구",
+  "tools_lead": "합격률 검색, 과락 확인, 공부 일정 계산을 바로 해 보세요.",
+  "reports_title": "자격증 데이터 리포트",
+  "reports_lead": "산업인력공단 공공데이터로 종목별 응시자와 합격률을 직접 집계했습니다.",
+  "data_note": "※ 자료: 한국산업인력공단 국가기술자격 시행 통계(공공데이터포털). gosapass가 종목·등급별로 다시 계산한 값으로, 공식 통계의 집계 방식과 다를 수 있습니다. 시험 접수 전에는 <a href=\"https://www.q-net.or.kr\" target=\"_blank\" rel=\"noopener\">큐넷</a>의 공고를 확인하세요."
 }

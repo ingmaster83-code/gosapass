@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} 가이드 모음 | {{ site.name }}{% endblock %}
+{% block description %}{{ topic.desc }}{% endblock %}
+{% block og_title %}{{ topic.name }} 가이드 모음{% endblock %}
+{% block og_desc %}{{ topic.desc }}{% endblock %}
+{% block canonical %}{{ site.domain }}/topic/{{ topic.key }}.html{% endblock %}
+{% block content %}
+<div class="container article-wrap">
+  <nav class="breadcrumb"><a href="/">홈</a> › <span>{{ topic.name }}</span></nav>
+  <h1 class="blog-title">{{ topic.name }}</h1>
+  <div class="article-body">{{ topic.intro_html | safe }}</div>
+  <ul class="blog-list">
+    {% for p in topic.posts %}
+    <li><a href="/blog/{{ p.slug }}.html"><strong>{{ p.title }}</strong></a><p>{{ p.description }}</p></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

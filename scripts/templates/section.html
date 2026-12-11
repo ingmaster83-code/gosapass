@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ lead }}{% endblock %}
+{% block og_title %}{{ title }}{% endblock %}
+{% block og_desc %}{{ lead }}{% endblock %}
+{% block canonical %}{{ site.domain }}/{{ kind }}/{% endblock %}
+{% block content %}
+<div class="container article-wrap">
+  <nav class="breadcrumb"><a href="/">홈</a> › <span>{{ title }}</span></nav>
+  <h1 class="blog-title">{{ title }}</h1>
+  <p class="blog-lead">{{ lead }}</p>
+  <ul class="blog-list">
+    {% for i in items %}<li><a href="/{{ kind }}/{{ i.slug }}.html"><strong>{{ i.title }}</strong></a><p>{{ i.description }}</p></li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

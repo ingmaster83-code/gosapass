@@ -30,22 +30,14 @@
   {% endif %}
 </head>
 <body>
-  {% if site.promo_url %}
-  <div class="top-promo">
-    <div class="container">
-      <span class="top-promo-label">관련 도구</span>
-      <span class="top-promo-text">{{ site.promo_text }}</span>
-      <a href="{{ site.promo_url }}" target="_blank" rel="noopener">{{ site.promo_link_text }}</a>
-    </div>
-  </div>
-  {% endif %}
   <header class="site-header">
     <div class="container">
       <a href="/" class="logo">{{ site.logo_html | safe }}</a>
       <nav class="nav-links">
-        <a href="/">{{ site.home_h1 }}</a>
+        {% if reports %}<a href="/data/">데이터</a>{% endif %}
+        {% if tools %}<a href="/tools/">계산기</a>{% endif %}
+        <a href="/#topics">가이드</a>
         <a href="/about.html">소개</a>
-        <a href="/contact.html">문의</a>
       </nav>
     </div>
   </header>

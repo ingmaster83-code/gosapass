@@ -1,0 +1,158 @@
+[
+ {
+  "key": "start",
+  "name": "시험 처음 준비",
+  "desc": "자격 등급, 응시 절차, 접수와 시험 당일까지의 기본 안내.",
+  "intro": "국가기술자격은 **기능사 → 산업기사 → 기사 → 기능장·기술사**로 이어집니다. 먼저 내가 응시할 수 있는 등급을 확인하고, 접수부터 합격 발표까지의 순서를 익혀 두세요.",
+  "slugs": [
+   "first-time-exam-taker-guide",
+   "gosa-faq-beginners",
+   "qualification-levels",
+   "exam-process",
+   "eligibility-documents",
+   "national-vs-private-certificates",
+   "national-professional-vs-technical",
+   "cbt-exam-guide",
+   "exam-day-checklist",
+   "exam-center-environment",
+   "exam-rules-and-violations",
+   "exam-result-objection",
+   "application-cancel-refund",
+   "exam-accommodations-disability",
+   "exam-schedule-conflicts",
+   "written-exam-exemption",
+   "after-passing-certificate-issuance",
+   "certificate-validity-renewal",
+   "certificate-scam-warning"
+  ]
+ },
+ {
+  "key": "study",
+  "name": "공부법·합격 전략",
+  "desc": "필기·실기 준비, 시간 배분, 암기와 슬럼프 관리.",
+  "intro": "합격 기준을 정확히 알면 공부 순서가 정해집니다. [필기 점수 계산기](/tools/score-check.html)로 과락 기준을 확인하고 [공부 계획 계산기](/tools/study-planner.html)로 일정을 나눠 보세요.",
+  "slugs": [
+   "score-and-pass-criteria",
+   "written-exam-strategy",
+   "practical-exam-preparation",
+   "three-month-study-plan",
+   "worker-study-time-management",
+   "memorization-techniques",
+   "note-taking-methods",
+   "mock-exam-usage",
+   "past-exam-resources",
+   "workbook-selection-guide",
+   "online-lecture-selection",
+   "self-study-vs-course",
+   "study-apps-and-flashcards",
+   "study-group-guide",
+   "exam-time-allocation",
+   "exam-anxiety-management",
+   "study-slump-and-motivation",
+   "dealing-with-failure",
+   "math-for-technical-exams",
+   "multiple-certificates-at-once"
+  ]
+ },
+ {
+  "key": "choose",
+  "name": "자격증 고르기·진로",
+  "desc": "목적과 상황에 맞는 자격증 고르기, 취업·이직 활용.",
+  "intro": "자격증은 **어디에 쓸지**를 먼저 정해야 합니다. [많이 보는 자격증](/data/most-applied.html)과 [응시자 변화](/data/applicant-trend.html)를 참고하되, 최종 판단은 채용 공고의 요구 조건으로 하세요.",
+  "slugs": [
+   "choose-a-certificate",
+   "job-demand-analysis",
+   "certificate-vs-degree-career",
+   "certificate-portfolio-plan",
+   "resume-with-certificates",
+   "certificate-interview-answers",
+   "career-change-certificates",
+   "college-student-roadmap",
+   "military-discharge-certificates",
+   "return-to-work-certificates",
+   "senior-second-career-certificates",
+   "civil-service-bonus-points",
+   "overseas-recognition-certificates",
+   "annual-exam-plan"
+  ]
+ },
+ {
+  "key": "engineering",
+  "name": "전기·기계·건설·안전",
+  "desc": "기술 분야 자격증과 최근 합격률.",
+  "intro": "선임 인력 수요와 연결되는 분야입니다. 각 글에 최근 합격률 표를 함께 넣었습니다.",
+  "slugs": [
+   "electrical-certificates",
+   "machinery-welding-certificates",
+   "civil-architecture-certificates",
+   "safety-fire-construction-certificates",
+   "energy-gas-certificates",
+   "hazmat-chemistry-certificates",
+   "environment-certificates",
+   "heavy-equipment-licenses",
+   "transport-driving-certificates",
+   "drone-and-new-tech-certificates",
+   "cad-drafting-certificates"
+  ]
+ },
+ {
+  "key": "it",
+  "name": "IT·사무·언어",
+  "desc": "정보기술, 사무·회계, 어학·역사 시험.",
+  "intro": "컴퓨터·정보처리 계열과 사무·어학 시험은 시행 기관이 서로 다릅니다. 접수처를 먼저 확인하세요.",
+  "slugs": [
+   "it-certificate-comparison",
+   "information-communication-certificates",
+   "information-security-study",
+   "data-analysis-certificates",
+   "sql-database-certificates",
+   "computer-skills-certificate",
+   "accounting-tax-certificates",
+   "finance-securities-certificates",
+   "logistics-trade-certificates",
+   "project-management-certificates",
+   "english-test-overview",
+   "korean-history-exam",
+   "korean-language-tests",
+   "language-teaching-certificates",
+   "video-editing-certificates",
+   "design-graphics-certificates"
+  ]
+ },
+ {
+  "key": "life",
+  "name": "생활·서비스·보건",
+  "desc": "조리, 미용, 돌봄·상담, 농림, 관광 분야.",
+  "intro": "생활 서비스 분야는 실습 비중이 크고 창업·재취업과 연결되는 경우가 많습니다.",
+  "slugs": [
+   "cooking-baking-certificates",
+   "hair-beauty-certificates",
+   "food-hygiene-certificates",
+   "caregiver-certificate",
+   "healthcare-assistant-certificates",
+   "childcare-education-certificates",
+   "social-worker-certificate",
+   "counseling-psychology-certificates",
+   "sports-leisure-instructor-certificates",
+   "pet-animal-certificates",
+   "agriculture-forestry-certificates",
+   "textile-fashion-certificates",
+   "tourism-hospitality-certificates",
+   "real-estate-agent-exam",
+   "housing-manager-appraiser",
+   "labor-related-certificates"
+  ]
+ },
+ {
+  "key": "support",
+  "name": "비용·지원 제도",
+  "desc": "응시료와 교육비 지원, 학점 인정.",
+  "intro": "시험 비용은 응시료뿐 아니라 교재·강의·재료비까지 더해 계획해야 합니다. 지원 제도를 확인하면 부담을 줄일 수 있습니다.",
+  "slugs": [
+   "total-cost-planning",
+   "exam-fee-support-programs",
+   "training-voucher-learning-account",
+   "credit-bank-system"
+  ]
+ }
+]

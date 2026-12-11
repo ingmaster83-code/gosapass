@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ report.description }}{% endblock %}
+{% block og_title %}{{ report.title }}{% endblock %}
+{% block og_desc %}{{ report.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block canonical %}{{ site.domain }}/data/{{ report.slug }}.html{% endblock %}
+{% block extra_head %}
+  <script type="application/ld+json">
+  {{ ld_json | safe }}
+  </script>
+{% endblock %}
+{% block content %}
+<div class="container article-wrap">
+  <nav class="breadcrumb"><a href="/">홈</a> › <a href="/data/">{{ site.reports_title }}</a> › <span>{{ report.title }}</span></nav>
+  <article class="article">
+    <h1>{{ report.title }}</h1>
+    <p class="article-meta">{{ report.basis }}</p>
+    <div class="article-body">{{ report.html | safe }}</div>
+    <p class="article-note">{{ site.data_note | safe }}</p>
+  </article>
+  <section class="related">
+    <h2>다른 데이터</h2>
+    <ul>{% for r in reports if r.slug != report.slug %}<li><a href="/data/{{ r.slug }}.html">{{ r.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {% if tools %}
+  <section class="related">
+    <h2>계산기</h2>
+    <ul>{% for t in tools %}<li><a href="/tools/{{ t.slug }}.html">{{ t.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

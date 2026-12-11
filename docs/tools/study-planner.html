@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시험일 역산 공부 계획 계산기 | gosapass</title>
+  <meta name="description" content="시험일까지 남은 기간과 평일·주말 공부 시간으로 확보할 수 있는 시간을 계산하고 단계별 일정을 나눕니다.">
+  <meta property="og:title" content="시험일 역산 공부 계획 계산기">
+  <meta property="og:description" content="시험일까지 남은 기간과 평일·주말 공부 시간으로 확보할 수 있는 시간을 계산하고 단계별 일정을 나눕니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gosapass">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://gosapass.kr/tools/study-planner.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <meta name="naver-site-verification" content="aca0af15538aba06c745ad7f7fd0d797ffb150fe">
+  <meta name="google-adsense-account" content="ca-pub-6464921081676309">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6464921081676309" crossorigin="anonymous"></script>
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RR8QX7GTV0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RR8QX7GTV0');
+  </script>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">gosa<span>pass</span></a>
+      <nav class="nav-links">
+        <a href="/data/">데이터</a>
+        <a href="/tools/">계산기</a>
+        <a href="/#topics">가이드</a>
+        <a href="/about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+<div class="container article-wrap">
+  <nav class="breadcrumb"><a href="/">홈</a> › <a href="/tools/">합격 도구</a> › <span>시험일 역산 공부 계획 계산기</span></nav>
+  <article class="article">
+    <h1>시험일 역산 공부 계획 계산기</h1>
+    <p class="article-meta">시험일과 하루 공부 시간을 넣으면 주 단위 계획을 만들어 줍니다</p>
+    <div class="article-body"><div class="calc">
+  <label for="d">시험일</label>
+  <input id="d" type="date">
+  <label for="wd">평일 하루 공부 시간</label>
+  <input id="wd" type="number" min="0" max="16" step="0.5" value="2">
+  <label for="we">주말 하루 공부 시간</label>
+  <input id="we" type="number" min="0" max="16" step="0.5" value="5">
+  <label for="goal">목표 총 공부 시간</label>
+  <input id="goal" type="number" min="1" max="3000" value="150">
+  <p class="hint">교재 분량과 배경 지식에 따라 크게 다릅니다. 스스로 정한 값을 넣으세요.</p>
+  <div class="calc-result" id="res" aria-live="polite"></div>
+</div>
+<h2>시간을 나누는 기준</h2>
+<p>처음 절반은 개념 정리, 다음 30%는 기출문제 풀이, 마지막 20%는 틀린 문제 복습과 모의고사에 쓰는 배분입니다. 전공자라면 개념 비중을 줄이고 기출 비중을 늘려도 됩니다. 구체적인 방법은 <a href="/blog/three-month-study-plan.html">3개월 학습 계획</a>과 <a href="/blog/mock-exam-usage.html">모의고사 활용법</a>을 참고하세요.</p>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var def=new Date();def.setDate(def.getDate()+90);
+  $('d').value=def.toISOString().slice(0,10);
+  function md(x){return (x.getMonth()+1)+'월 '+x.getDate()+'일'}
+  function calc(){
+    var end=new Date($('d').value+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+    var days=Math.round((end-now)/864e5);
+    if(!(days>0)){$('res').textContent='오늘 이후의 시험일을 선택하세요.';return}
+    var wd=+$('wd').value||0,we=+$('we').value||0,g=+$('goal').value||0,total=0,i,x;
+    for(i=0;i<days;i++){x=new Date(now.getTime()+i*864e5);total+=(x.getDay()===0||x.getDay()===6)?we:wd}
+    var a=new Date(now.getTime()+Math.round(days*0.5)*864e5),b=new Date(now.getTime()+Math.round(days*0.8)*864e5);
+    $('res').innerHTML='<div class="big">D-'+days+' · 확보 가능 '+Math.round(total)+'시간</div>'+
+      '<p class="hint">'+(total>=g?'목표보다 '+Math.round(total-g)+'시간 여유가 있습니다.':'목표에 '+Math.round(g-total)+'시간 부족합니다. 하루 평균 '+(g/days).toFixed(1)+'시간이 필요합니다.')+'</p>'+
+      '<table><thead><tr><th>단계</th><th>기간</th><th>배정 시간</th></tr></thead><tbody>'+
+      '<tr><td>개념 정리</td><td>오늘 ~ '+md(a)+'</td><td>'+Math.round(total*0.5)+'시간</td></tr>'+
+      '<tr><td>기출 풀이</td><td>'+md(a)+' ~ '+md(b)+'</td><td>'+Math.round(total*0.3)+'시간</td></tr>'+
+      '<tr><td>오답·모의고사</td><td>'+md(b)+' ~ '+md(end)+'</td><td>'+Math.round(total*0.2)+'시간</td></tr></tbody></table>';
+  }
+  ['d','wd','we','goal'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script></div>
+    <p class="article-note">※ 시험 일정, 응시 자격, 응시료 등은 매년 바뀔 수 있습니다. 접수 전에는 반드시 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷</a> 등 시행 기관의 공식 공고를 확인하세요.</p>
+  </article>
+  <section class="related">
+    <h2>다른 계산기와 데이터</h2>
+    <ul>
+      <li><a href="/tools/passrate-search.html">자격증 합격률 검색기</a></li><li><a href="/tools/score-check.html">필기 합격 점수 계산기 (과락 확인)</a></li>
+      <li><a href="/data/passrate-engineer.html">기사 합격률 순위 — 어려운 종목과 해볼 만한 종목</a></li><li><a href="/data/passrate-industrial-engineer.html">산업기사 합격률 순위 — 어려운 종목과 해볼 만한 종목</a></li><li><a href="/data/passrate-craftsman.html">기능사 합격률 순위 — 어려운 종목과 해볼 만한 종목</a></li><li><a href="/data/most-applied.html">사람들이 가장 많이 보는 국가기술자격 30종</a></li>
+    </ul>
+  </section>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>gosapass.kr — 국가자격증 가이드</p>
+      <p class="footer-links">
+        <a href="/about.html">소개</a>
+        <span>|</span>
+        <a href="/contact.html">문의</a>
+        <span>|</span>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-note">본 사이트의 글은 일반적인 정보 제공을 위한 것이며, 시험 접수 전 반드시 큐넷 등 시행 기관의 공식 공고를 확인하세요.</p>
+    </div>
+  </footer>
+</body>
+</html>

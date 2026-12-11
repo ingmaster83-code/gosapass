@@ -1,0 +1,44 @@
+---
+title: 시험일 역산 공부 계획 계산기
+short: 시험일과 하루 공부 시간을 넣으면 주 단위 계획을 만들어 줍니다
+description: 시험일까지 남은 기간과 평일·주말 공부 시간으로 확보할 수 있는 시간을 계산하고 단계별 일정을 나눕니다.
+order: 3
+---
+<div class="calc">
+  <label for="d">시험일</label>
+  <input id="d" type="date">
+  <label for="wd">평일 하루 공부 시간</label>
+  <input id="wd" type="number" min="0" max="16" step="0.5" value="2">
+  <label for="we">주말 하루 공부 시간</label>
+  <input id="we" type="number" min="0" max="16" step="0.5" value="5">
+  <label for="goal">목표 총 공부 시간</label>
+  <input id="goal" type="number" min="1" max="3000" value="150">
+  <p class="hint">교재 분량과 배경 지식에 따라 크게 다릅니다. 스스로 정한 값을 넣으세요.</p>
+  <div class="calc-result" id="res" aria-live="polite"></div>
+</div>
+<h2>시간을 나누는 기준</h2>
+<p>처음 절반은 개념 정리, 다음 30%는 기출문제 풀이, 마지막 20%는 틀린 문제 복습과 모의고사에 쓰는 배분입니다. 전공자라면 개념 비중을 줄이고 기출 비중을 늘려도 됩니다. 구체적인 방법은 <a href="/blog/three-month-study-plan.html">3개월 학습 계획</a>과 <a href="/blog/mock-exam-usage.html">모의고사 활용법</a>을 참고하세요.</p>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var def=new Date();def.setDate(def.getDate()+90);
+  $('d').value=def.toISOString().slice(0,10);
+  function md(x){return (x.getMonth()+1)+'월 '+x.getDate()+'일'}
+  function calc(){
+    var end=new Date($('d').value+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+    var days=Math.round((end-now)/864e5);
+    if(!(days>0)){$('res').textContent='오늘 이후의 시험일을 선택하세요.';return}
+    var wd=+$('wd').value||0,we=+$('we').value||0,g=+$('goal').value||0,total=0,i,x;
+    for(i=0;i<days;i++){x=new Date(now.getTime()+i*864e5);total+=(x.getDay()===0||x.getDay()===6)?we:wd}
+    var a=new Date(now.getTime()+Math.round(days*0.5)*864e5),b=new Date(now.getTime()+Math.round(days*0.8)*864e5);
+    $('res').innerHTML='<div class="big">D-'+days+' · 확보 가능 '+Math.round(total)+'시간</div>'+
+      '<p class="hint">'+(total>=g?'목표보다 '+Math.round(total-g)+'시간 여유가 있습니다.':'목표에 '+Math.round(g-total)+'시간 부족합니다. 하루 평균 '+(g/days).toFixed(1)+'시간이 필요합니다.')+'</p>'+
+      '<table><thead><tr><th>단계</th><th>기간</th><th>배정 시간</th></tr></thead><tbody>'+
+      '<tr><td>개념 정리</td><td>오늘 ~ '+md(a)+'</td><td>'+Math.round(total*0.5)+'시간</td></tr>'+
+      '<tr><td>기출 풀이</td><td>'+md(a)+' ~ '+md(b)+'</td><td>'+Math.round(total*0.3)+'시간</td></tr>'+
+      '<tr><td>오답·모의고사</td><td>'+md(b)+' ~ '+md(end)+'</td><td>'+Math.round(total*0.2)+'시간</td></tr></tbody></table>';
+  }
+  ['d','wd','we','goal'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>

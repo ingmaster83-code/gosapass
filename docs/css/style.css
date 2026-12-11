@@ -638,3 +638,46 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .top-promo-text { color: var(--text-secondary); }
 .top-promo a { color: var(--primary); font-weight: 600; text-decoration: none; }
 .top-promo a:hover { text-decoration: underline; }
+
+/* ===== 홈·데이터·계산기 ===== */
+.home-wrap { max-width: 1000px; padding: 32px 20px 56px; }
+.home-section { margin-top: 40px; }
+.home-section h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.section-lead { color: var(--text-secondary); font-size: .92rem; margin-bottom: 14px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.card { display: block; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg); }
+.card:hover { border-color: var(--primary); }
+.card strong { display: block; margin-bottom: 6px; line-height: 1.4; }
+.card p { font-size: .85rem; color: var(--text-secondary); }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.topic-box { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.topic-box h3 { font-size: 1.02rem; margin-bottom: 8px; }
+.topic-box h3 span { font-size: .75rem; color: var(--text-muted); font-weight: 400; }
+.topic-box ul { list-style: none; }
+.topic-box li { font-size: .87rem; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.topic-box .more { display: inline-block; margin-top: 10px; font-size: .85rem; color: var(--primary); font-weight: 600; }
+.table-scroll { overflow-x: auto; margin: 16px 0 24px; }
+.table-scroll table { margin: 0 !important; min-width: 420px; }
+.table-scroll caption { text-align: left; font-size: .82rem; color: var(--text-muted); padding-bottom: 6px; }
+.bars { margin: 16px 0 24px; }
+.bar-row { display: grid; grid-template-columns: minmax(84px, 30%) 1fr 86px; gap: 8px; align-items: center; margin-bottom: 6px; font-size: .85rem; }
+.bar-track { background: #F1F5F9; border-radius: 4px; height: 14px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--primary); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+.chart { margin: 16px 0 24px; color: var(--primary); overflow-x: auto; }
+.chart svg { width: 100%; min-width: 520px; height: auto; }
+.chart text.v { font-size: 12px; fill: var(--text-primary); }
+.chart text.x { font-size: 12px; fill: var(--text-secondary); }
+.chart figcaption { font-size: .82rem; color: var(--text-muted); text-align: center; }
+.calc { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--card-bg); margin: 8px 0 24px; }
+.calc label { display: block; font-size: .88rem; font-weight: 600; margin: 12px 0 4px; }
+.calc select, .calc input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; }
+.calc input[type=checkbox] { width: auto; margin-right: 6px; }
+.calc .hint { font-size: .78rem; color: var(--text-muted); margin-top: 3px; }
+.calc-result { margin-top: 18px; padding: 16px; border-radius: 10px; background: #fff; border: 1px solid var(--primary); }
+.calc-result .big { font-size: 1.7rem; font-weight: 700; color: var(--primary); }
+.calc-result table { margin: 10px 0 0 !important; }
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: 76px 1fr 70px; font-size: .78rem; }
+  .nav-links a { padding-left: 6px; padding-right: 6px; font-size: .85rem; }
+}

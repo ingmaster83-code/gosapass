@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block og_title %}{{ tool.title }}{% endblock %}
+{% block og_desc %}{{ tool.description }}{% endblock %}
+{% block canonical %}{{ site.domain }}/tools/{{ tool.slug }}.html{% endblock %}
+{% block content %}
+<div class="container article-wrap">
+  <nav class="breadcrumb"><a href="/">홈</a> › <a href="/tools/">{{ site.tools_title }}</a> › <span>{{ tool.title }}</span></nav>
+  <article class="article">
+    <h1>{{ tool.title }}</h1>
+    <p class="article-meta">{{ tool.short }}</p>
+    <div class="article-body">{{ tool.html | safe }}</div>
+    <p class="article-note">{{ site.article_note | safe }}</p>
+  </article>
+  <section class="related">
+    <h2>다른 계산기와 데이터</h2>
+    <ul>
+      {% for t in tools if t.slug != tool.slug %}<li><a href="/tools/{{ t.slug }}.html">{{ t.title }}</a></li>{% endfor %}
+      {% for r in reports[:4] %}<li><a href="/data/{{ r.slug }}.html">{{ r.title }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

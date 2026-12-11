@@ -4,17 +4,42 @@
 {% block og_title %}{{ site.home_title }}{% endblock %}
 {% block og_desc %}{{ site.home_desc }}{% endblock %}
 {% block content %}
-<div class="container article-wrap">
+<div class="container home-wrap">
   <h1 class="blog-title">{{ site.home_h1 }}</h1>
   <p class="blog-lead">{{ site.home_lead }}</p>
-  <ul class="blog-list">
-    {% for p in posts %}
-    <li>
-      <a href="/blog/{{ p.slug }}.html"><strong>{{ p.title }}</strong></a>
-      <p>{{ p.description }}</p>
-      <span class="article-meta">{{ p.date }}</span>
-    </li>
-    {% endfor %}
-  </ul>
+
+  {% if tools %}
+  <section class="home-section">
+    <h2><a href="/tools/">{{ site.tools_title }}</a></h2>
+    <div class="card-grid">
+      {% for t in tools %}<a class="card" href="/tools/{{ t.slug }}.html"><strong>{{ t.title }}</strong><p>{{ t.short }}</p></a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if reports %}
+  <section class="home-section">
+    <h2><a href="/data/">{{ site.reports_title }}</a></h2>
+    <p class="section-lead">{{ site.reports_lead }}</p>
+    <div class="card-grid">
+      {% for r in reports %}<a class="card" href="/data/{{ r.slug }}.html"><strong>{{ r.title }}</strong><p>{{ r.short }}</p></a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-section" id="topics">
+    <h2>주제별 가이드</h2>
+    <div class="topic-grid">
+      {% for t in topics %}
+      <div class="topic-box">
+        <h3><a href="/topic/{{ t.key }}.html">{{ t.name }}</a> <span>{{ t.posts | length }}</span></h3>
+        <ul>
+          {% for p in t.posts[:5] %}<li><a href="/blog/{{ p.slug }}.html">{{ p.title }}</a></li>{% endfor %}
+        </ul>
+        <a class="more" href="/topic/{{ t.key }}.html">{{ t.name }} 글 모두 보기 →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
 </div>
 {% endblock %}

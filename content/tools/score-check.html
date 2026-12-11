@@ -1,0 +1,44 @@
+---
+title: 필기 합격 점수 계산기 (과락 확인)
+short: 과목별 점수를 넣으면 평균과 과락 여부, 필요한 점수를 계산
+description: 과목별 40점 과락과 평균 60점 기준으로 국가기술자격 필기 합격 여부를 계산합니다.
+order: 2
+---
+<div class="calc">
+  <label for="n">과목 수</label>
+  <select id="n"><option value="2">2과목</option><option value="3">3과목</option><option value="4" selected>4과목</option><option value="5">5과목</option><option value="6">6과목</option></select>
+  <label for="q">과목당 문항 수</label>
+  <select id="q"><option value="20" selected>20문항</option><option value="25">25문항</option></select>
+  <div id="subs"></div>
+  <div class="calc-result" id="res" aria-live="polite"></div>
+</div>
+<h2>합격 기준</h2>
+<ul>
+<li>기사·산업기사 필기: 과목마다 100점 만점에 40점 이상, 전 과목 평균 60점 이상</li>
+<li>기능사 필기: 과목 구분 없이 100점 만점에 60점 이상(과락 없음)</li>
+<li>실기: 100점 만점에 60점 이상이 일반적입니다.</li>
+</ul>
+<p>종목에 따라 기준이 다를 수 있으니 시행 기관의 공고를 확인하세요. 이 계산기는 과목별 문항 수와 배점이 같은 경우를 가정합니다.</p>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function make(){
+    var n=+$('n').value,h='';
+    for(var i=1;i<=n;i++)h+='<label for="s'+i+'">'+i+'과목 맞힌 문항 수</label><input id="s'+i+'" type="number" min="0" max="'+$('q').value+'" value="12">';
+    $('subs').innerHTML=h;
+    for(i=1;i<=n;i++)$('s'+i).addEventListener('input',calc);
+    calc();
+  }
+  function calc(){
+    var n=+$('n').value,q=+$('q').value,sum=0,fail=[],rows='';
+    for(var i=1;i<=n;i++){var c=Math.min(q,Math.max(0,+$('s'+i).value||0)),sc=c/q*100;sum+=sc;
+      if(sc<40)fail.push(i+'과목');rows+='<tr><td>'+i+'과목</td><td>'+sc.toFixed(1)+'점</td><td>'+(sc<40?'과락 ('+(Math.ceil(q*0.4)-c)+'문항 더)':'통과')+'</td></tr>'}
+    var avg=sum/n,ok=!fail.length&&avg>=60,need=Math.max(0,Math.ceil((60*n-sum)/(100/q)-1e-9));
+    $('res').innerHTML='<div class="big">'+(ok?'합격 기준 통과':'불합격')+' · 평균 '+avg.toFixed(1)+'점</div>'+
+      (fail.length?'<p class="hint">과락 과목: '+fail.join(', ')+'</p>':'')+
+      (avg<60?'<p class="hint">평균 60점까지 총 '+need+'문항을 더 맞혀야 합니다.</p>':'')+
+      '<table><thead><tr><th>과목</th><th>점수</th><th>과락</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  $('n').addEventListener('change',make);$('q').addEventListener('change',make);make();
+})();
+</script>
